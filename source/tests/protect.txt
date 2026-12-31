@@ -1,0 +1,21 @@
+wait 600
+data /dev/zero 0xA2FFF
+power
+wait 600
+expect blocked 1
+tap PLAY
+tap SAVE
+tap PLAY
+wait 3300
+expect saved 1
+expect queued 0
+expect store_tries 0
+spin PRESET -1
+wait 70
+expect patch 6
+expect data.0xA2FFF 0
+power
+wait 650
+expect blocked 1
+expect saved 0
+expect store_tries 0

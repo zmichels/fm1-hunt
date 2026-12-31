@@ -1,0 +1,63 @@
+# HUNT · Night Insects · WINGS. One continuous take, no MIDI or hardware.
+wait 650
+master 3450
+tap EDIT
+tap EDIT
+spin K2 -25
+wait 110
+expect k2 0
+wav wings.wav
+tap PLAY
+wait 4230
+key 20 down 106
+wait 3380
+key 21 down 96
+wait 720
+key 20 up
+wait 2800
+turn ALGO 9 100
+key 9 down 100 20
+wait 70
+key 12 down 92 30
+wait 140
+key 16 down 84 28
+wait 1200
+key 21 up
+key 22 down 112
+wait 2200
+key 12 up
+key 16 up
+key 9 up
+turn ALGO -9 100
+key 22 up
+wait 620
+key 23 down 88
+wait 1710
+key 25 down 81
+wait 1000
+key 25 up
+key 23 up
+wait 1550
+spin K2 25
+key 20 down 92
+key 21 down 108
+wait 200
+key 9 down 81 95
+wait 930
+tapkey 24
+wait 360
+key 9 up
+key 20 up
+key 21 up
+wait 1680
+expect pinned 1
+shot wings-live.png
+turn ALGO -8 105
+wait 1280
+turn ALGO 8 102
+tapkey 24
+expect pinned 0
+wait 3320
+tap PLAY
+wait 3730
+wavstop

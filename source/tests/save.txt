@@ -1,0 +1,53 @@
+wait 600
+expect blocked 0
+tap PLAY
+spin ALGO -4
+wait 100
+tap SAVE
+expect queued 1
+expect saved 1
+spin ALGO 10
+wait 4000
+expect store_tries 0
+expect morph 88
+tap PLAY
+wait 1700
+expect queued 1
+wait 1600
+expect queued 0
+expect store_writes 1
+power
+wait 600
+expect blocked 0
+expect patch 6
+expect morph 48
+expect play 0
+tap SAVE
+wait 3300
+expect store_tries 1
+spin ALGO 5
+wait 70
+tap SAVE
+wait 3300
+expect store_writes 2
+power
+wait 600
+expect blocked 0
+expect morph 68
+spin ALGO 3
+wait 110
+flash_fail 1
+tap SAVE
+wait 3500
+expect failed 1
+expect store_tries 3
+flash_fail 0
+wait 3000
+expect store_tries 3
+tap SAVE
+wait 3300
+expect store_writes 3
+power
+wait 600
+expect morph 80
+expect blocked 0

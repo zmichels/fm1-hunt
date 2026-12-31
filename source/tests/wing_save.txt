@@ -1,0 +1,30 @@
+# The live color never contaminates an ordinary preset or Snapshot.
+wait 650
+tap EDIT
+tap EDIT
+spin K1 15
+spin ALGO 4
+wait 180
+expect reed 100
+key 20 down 105
+wait 250
+tapkey 24
+key 20 up
+wait 110
+expect pinned 1
+tap SAVE
+wait 3340
+expect store_writes 1
+expect pinned 1
+power
+wait 700
+expect patch 6
+expect morph 80
+expect pinned 0
+expect blend 0
+expect wings 0
+expect blocked 0
+tap EDIT
+expect k1 80
+tap EDIT
+expect k1 0

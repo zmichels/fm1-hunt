@@ -1,0 +1,95 @@
+# Color gestures live outside the snapshot. Plain EDIT keeps all four faders.
+wait 620
+tap PLAY
+tap EDIT
+expect wings 0
+expect k1 80
+tap EDIT
+expect wings 1
+expect page 2
+expect k1 0
+expect k2 50
+expect k3 20
+expect k4 40
+wait 140
+shot wings.png
+tap SEL
+expect freeze 1
+key 20 down 110
+wait 370
+expect wood 65
+expect clockheld 0
+expect pinned 0
+shot wood.png
+key 20 up
+wait 50
+expect wood 0
+key 21 down 108
+key 23 down 108
+wait 120
+expect blend 65
+key 9 down 105 100
+wait 860
+expect blend 100
+shot duet.png
+tapkey 24
+expect pinned 1
+key 9 up
+key 21 up
+key 23 up
+wait 110
+expect blend 100
+expect pinned 1
+shot pin.png
+tap FX
+expect wings 0
+expect pinned 1
+tap EDIT
+tap EDIT
+tapkey 24
+expect pinned 0
+expect blend 0
+spin K1 10
+wait 110
+expect k1 50
+expect bell 100
+expect morph 64
+key 22 down 110
+wait 200
+tapkey 24
+key 22 up
+wait 100
+expect pinned 1
+spin K1 1
+wait 140
+expect pinned 0
+expect k1 55
+expect bell 80
+spin K2 -50
+spin K3 50
+spin K4 50
+wait 100
+expect k2 0
+expect k3 100
+expect k4 100
+key 20 down 100
+wait 190
+expect wood 100
+tap HOME
+expect wings 0
+expect clockheld 0
+key 20 up
+wait 80
+key 20 down 90
+wait 130
+expect clockheld 1
+key 20 up
+wait 100
+expect clockheld 0
+spin PRESET 1
+wait 160
+expect blend 0
+expect pinned 0
+expect morph 0
+expect store_tries 0
+tap PLAY

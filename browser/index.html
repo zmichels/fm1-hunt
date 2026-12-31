@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09171b">
+<title>HUNT · Play the FM-1 in your browser</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2309171b'/%3E%3Cpath d='M4 8Q16 8 15 25Q4 21 4 8M28 8Q16 8 17 25Q28 21 28 8' fill='%23d1f77d'/%3E%3C/svg%3E">
+<meta name="description" content="Play two chasing oscillators. Move from a continuous buzz to tuned plucks, stack colors and pin the blend. No FM-1 required.">
+<meta property="og:title" content="Play HUNT · FM-1 dev 2">
+<meta property="og:description" content="Morph Night Insects, pin a blend of Wood and Bell and play the two clocks against a chord.">
+<meta property="og:image" content="https://raw.githubusercontent.com/zmichels/fm1-hunt/main/screen.png">
+<style>__CSS__</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 60 56" aria-hidden="true">
+<g id="wing"><path d="M27 23Q22 6 2 8Q2 30 26 32M26 35Q15 31 5 39Q11 53 24 46Z" fill="#ccf884"/>
+<path d="M6 12L24 28M9 40L22 39" stroke="#0a171c" stroke-width="1.8"/><path d="M30 13Q30 5 23 2" stroke="#5ee9c6" stroke-width="2"/></g>
+<use href="#wing" transform="translate(60 0) scale(-1 1)"/><rect x="28" y="16" width="4" height="34" rx="2" fill="#58d8bc"/><circle cx="30" cy="13" r="4" fill="#58d8bc"/></svg>
+<h1>HUNT</h1><span>FM-1<br>Dev 2</span></div>
+<div class="preset">
+<button id="prev" aria-label="Previous preset"><svg viewBox="0 0 20 20"><path d="m12 5-5 5 5 5"/></svg></button>
+<div><small id="patchId">Preset 01</small><strong id="patch">Night Insects</strong></div>
+<button id="next" aria-label="Next preset"><svg viewBox="0 0 20 20"><path d="m8 5 5 5-5 5"/></svg></button>
+</div>
+<div class="actions">
+<button id="guide"><svg viewBox="0 0 24 24"><path d="M3 4.5C6 3.8 9 4 12 6v14c-3-2-6-2.2-9-1.5zM21 4.5C18 3.8 15 4 12 6v14c3-2 6-2 9-1.5z"/></svg>Guide</button>
+<button id="play" aria-keyshortcuts="Space"><i></i><span id="verb">Play</span><kbd>Space</kbd></button>
+</div>
+</header>
+<section class="performance" aria-label="Performance controls">
+<div class="sweep">
+<label for="algo">Algorithm <output for="algo" id="val">64</output></label>
+<input id="algo" type="range" min="0" max="100" step="4" value="64"/>
+<div id="anchors"><button data-point="0">Bare</button><button data-point="32">Loose</button><button data-point="64">Night</button><button data-point="100">Glass</button></div>
+</div>
+<div class="wings">
+<div class="wingtitle"><button id="wings" aria-pressed="false"><i></i>Wings</button><span id="coach">Hold a color to enter</span></div>
+<div id="pads">
+<button data-pad="20" aria-keyshortcuts="Z"><svg viewBox="0 0 28 20"><path d="M1 12Q6 12 6 5Q8 14 11 14Q13 7 16 9Q19 14 21 11L27 11"/></svg>Wood<kbd>Z</kbd></button>
+<button data-pad="21" aria-keyshortcuts="X"><svg viewBox="0 0 28 20"><path d="M1 11H4L7 2L10 17L13 4L16 15L19 7L22 13L25 9L27 10"/></svg>Bell<kbd>X</kbd></button>
+<button data-pad="22" aria-keyshortcuts="C"><svg viewBox="0 0 28 20"><path d="M1 12Q4 0 7 7T13 12T19 7T25 12L27 11"/></svg>Reed<kbd>C</kbd></button>
+<button data-pad="23" aria-keyshortcuts="V"><svg viewBox="0 0 28 20"><path d="M1 11L5 4L9 9L13 4L17 16L21 11L25 16L27 11"/></svg>Fold<kbd>V</kbd></button>
+<button data-pad="24" aria-keyshortcuts="B"><svg viewBox="0 0 24 24"><path d="M5 3H19L16 6V12L20 16H4L8 12V6ZM12 16V22"/></svg><span id="pin">Pin</span><kbd>B</kbd></button>
+</div>
+</div>
+</section>
+<div class="layout">
+<section aria-label="FM-1 synthesizer">
+<div class="device">
+<svg id="panel" viewBox="0 0 1000 640" role="group" aria-label="Interactive FM-1 panel"></svg>
+<button id="zoom" title="Enlarge the LCD" aria-label="Enlarge display"><canvas width="240" height="240" id="lcd"></canvas></button>
+</div>
+</section>
+<aside>
+<div class="readout"><span id="part">A</span><strong id="sound">Night</strong><span id="mode">64</span><span id="run">Ready</span></div>
+<button id="scope" title="Enlarge the LCD" aria-label="Enlarge display"><canvas width="240" height="240" id="field"></canvas></button>
+<div class="coach">
+<div class="row" aria-live="polite"><h2 id="page">Home</h2><span id="steps"></span></div>
+<p id="hint"></p>
+</div>
+</aside>
+</div>
+<footer>
+<div class="tips"><span><kbd>Z X C V</kbd> Hold &amp; blend</span><span><kbd>B</kbd> Pin or clear</span><span>Drag knobs or keys vertically</span></div>
+<span id="status" role="status"></span><button id="labels" aria-pressed="true"><i></i>Panel labels</button>
+</footer>
+<nav class="resources" aria-label="Firmware resources">
+<span>Browser edition · No FM-1 required</span>
+<a href="https://github.com/zmichels/fm1-hunt/releases/tag/dev-2" target="_blank" rel="noopener">Get HUNT dev 2 ↗</a>
+<a href="https://github.com/zmichels/fm1-hunt#readme" target="_blank" rel="noopener">Controls ↗</a>
+<a href="https://github.com/zmichels/fm1-hunt/blob/main/COMPONENTS.md" target="_blank" rel="noopener">Source &amp; credits ↗</a>
+</nav>
+<div id="warning" role="alert" hidden></div>
+</main>
+<dialog id="help">
+<div class="dialoghead"><h2>Playing HUNT · Dev 2</h2><button class="close" aria-label="Close guide">×</button></div>
+<h3>Night Insects</h3>
+<p>Start with <b>Play</b> and a low volume. Listen for the low wandering wave, square plucks and a little metallic rattle as the oscillators catch up. Slide <b>Algorithm</b> from Night toward Bare for continuous motion, then to Glass for tuned plucks. The same two bugs keep chasing each other.</p>
+<h3>Play the color</h3>
+<p>Hold <kbd>Z</kbd> for Wood. Add <kbd>X</kbd> for Bell. While holding both, tap <kbd>B</kbd> to pin that blend. Let go, then try Reed and Fold over it. Tap <kbd>B</kbd> alone to clear the pin. You can use the colored pads and touch several at once.</p>
+<p>On the FM-1, press <b>EDIT</b> for oscillator mix and press it again for <b>Wings</b>. The five keys C♯5 through F5 become Wood, Bell, Reed, Fold and Pin. The shortcut pads above the panel enter Wings automatically. Select any other page to restore the regular key actions.</p>
+<p><b>K1</b> sweeps continuously from dry through all four colors and clears a pin when turned. <b>K2</b> sets how much you can add by leaning on a lower note. At zero the colors arrive at full strength. Turn up <b>K3</b> to let them bloom slowly. <b>K4</b> controls the return after you release. Color and pin settings survive a page change. A preset change resets them.</p>
+<h3>Give the bugs a chord</h3>
+<p>The lower 20 keys pluck even when stopped. Hold several to narrow the pitches for tuned strikes. Try <kbd>Y</kbd> <kbd>I</kbd> <kbd>S</kbd> for D, F and A. Lean into a held chord to draw random steps toward its center. On the screen strike lower on a note or color key for higher velocity. To add pressure, hold a lower note for a moment and drag down. Hold Shift with a keyboard note for a firmer touch.</p>
+<p>Outside Wings, C♯5 and D5 disturb one side and pause its clock while held. D♯5 and E5 ping each side. F5 forces both to step. On every page, hold the last black key for extra chaos and the last white key to hear the child tones alone.</p>
+<h3>Steer the clocks</h3>
+<p><b>SELECT</b> focuses A, B or both for Home edits. <b>SEL</b> freezes the two clocks while playing. <b>REC</b> forces a fresh step on the selected side. Turn Home knob 1 or FX knob 1 to leave clock or echo sync. Tap Oct− or Oct+ to shift one octave per tap, up to two in either direction.</p>
+<h3>Knobs 1 through 4</h3><div id="table"></div>
+<h3>Snapshot</h3>
+<p>Press <b>SAVE</b> to replace the one Snapshot of the patch. The live Wings layer, ongoing chaos and tails are temporary. Stop, release the keys and wait about three seconds without touching anything until the display says <b>SAVED</b>. Find Snapshot after Slow Lantern. The browser keeps its own Snapshot on this device, separate from your FM-1. Private sessions or clearing site data can erase it.</p>
+<h3>Browser controls</h3>
+<p>This browser runs the instrument code in WebAssembly. The display shows simulated hardware. Drag a knob vertically or scroll over it. Click to advance one step or Shift-click to reverse. Use Space for play and stop, the small shortcut letters or numbers for notes, and Esc for Home. Click either display to enlarge it.</p>
+</dialog>
+<dialog id="magnify"><div class="dialoghead"><h2>FM-1 display</h2><button class="close" aria-label="Close display">×</button></div><canvas id="large" width="240" height="240"></canvas></dialog>
+<script type="module">
+__PANEL__
+__APP__
+</script>
+<!-- __NOTICES__ -->
+</body></html>

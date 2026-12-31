@@ -1,0 +1,157 @@
+wait 650
+expect play 0
+expect patch 0
+expect saved 0
+expect morph 64
+expect rateA 107
+expect rateB 164
+master 3700
+listen
+where
+shot start.png
+wav pass.wav
+tap PLAY
+wait 4950
+expect play 1
+where
+shot home.png
+turn ALGO -8 95
+expect morph 32
+wait 2100
+turn ALGO -8 95
+wait 2100
+expect morph 0
+shot bare.png
+turn ALGO 25 64
+wait 2100
+expect morph 100
+shot glass.png
+turn ALGO -9 70
+tap SEL
+expect freeze 1
+tap REC
+tapkey 20
+tapkey 21
+tapkey 22
+tapkey 23
+tapkey 24
+tapkey 25
+tapkey 26
+tap SEL
+expect freeze 0
+spin SELECT 1
+wait 70
+expect focus 1
+spin K1 2
+wait 70
+expect rateA 107
+expect rateB 174
+spin SELECT 1
+wait 70
+spin K1 -2
+wait 70
+expect rateA 97
+expect rateB 164
+spin SELECT 1
+wait 70
+tap ARP
+expect page 1
+spin K1 2
+spin K2 4
+spin K3 3
+spin K4 -10
+wait 80
+expect k1 4
+expect k2 6
+expect k3 15
+expect k4 80
+key 4 down 95 60
+key 12 down 65 90
+wait 850
+shot arp.png
+where
+expect held 4112
+key 4 up
+key 12 up
+wait 90
+expect held 0
+tap EDIT
+spin K1 -4
+spin K2 -9
+spin K3 2
+spin K4 5
+wait 220
+expect k1 72
+expect k2 62
+expect k3 84
+expect k4 90
+shot edit.png
+tap ENV
+spin K2 -6
+spin K4 -3
+wait 150
+expect k2 38
+expect k4 64
+shot env.png
+tap LFO
+spin K3 20
+wait 350
+expect k3 40
+shot lfo.png
+tap GLO
+spin K1 15
+spin K2 2
+spin K3 4
+spin K4 3
+wait 180
+expect k1 115
+expect k2 2
+expect k3 4
+expect k4 3
+shot glo.png
+tap FX
+spin K1 -10
+wait 100
+expect k1 275
+shot fx.png
+tap SEQ
+spin K2 -25
+spin K4 -1
+wait 100
+expect k2 50
+expect k4 3
+shot seq.png
+tap OCT-
+expect oct -1
+tap OCT+
+expect oct 0
+tap PLAY
+expect play 0
+wait 3100
+wavstop
+tap HOME
+spin PRESET 1
+wait 90
+expect patch 1
+expect morph 0
+spin PRESET 1
+wait 90
+expect patch 2
+expect morph 32
+spin PRESET 1
+wait 90
+expect patch 3
+expect morph 100
+spin PRESET 1
+wait 90
+expect patch 4
+expect morph 12
+spin PRESET 1
+wait 90
+expect patch 5
+expect morph 82
+spin PRESET 1
+wait 90
+expect patch 0
+expect morph 64
+expect store_tries 0

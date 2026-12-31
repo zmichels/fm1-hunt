@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "id": "hunt",
+  "name": "HUNT",
+  "author": "zmichels",
+  "license": "MPL-2.0",
+  "tagline": "Two chasing clocks, tuned plucks and four playable colors",
+  "description": "Two Wogglebug-inspired voices follow each other through stepped, smoothed and wobbling motion. Turn ALGORITHM to move from raw oscillators to tuned plucks. Hold Wood and Bell together, lean into a note to deepen the color and pin the blend. Six presets, stereo delay and reverb.",
+  "tags": [
+    "synth",
+    "ambient",
+    "generative",
+    "experimental"
+  ],
+  "install": "https://github.com/zmichels/fm1-hunt/blob/main/INSTALL.md",
+  "site": "https://zmichels.github.io/fm1-hunt/",
+  "source": "https://github.com/zmichels/fm1-hunt",
+  "screenshot": "screen.png",
+  "hardware": {
+    "models": [
+      "FM-1"
+    ],
+    "flash": [
+      "856014",
+      "B36014"
+    ],
+    "features": [
+      "usb-audio-in",
+      "velocity",
+      "pressure",
+      "screen-reader"
+    ]
+  },
+  "credits": "Built on fm1-base and felucca-bsp. See COMPONENTS.md for credits, licenses and build instructions."
+}
